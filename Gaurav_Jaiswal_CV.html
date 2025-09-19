@@ -1,0 +1,303 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+<html>
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+  <meta http-equiv="Content-Style-Type" content="text/css">
+  <title></title>
+  <meta name="Generator" content="Cocoa HTML Writer">
+  <meta name="CocoaVersion" content="2575.7">
+  <style type="text/css">
+    p.p1 {margin: 0.0px 0.0px 0.0px 0.0px; font: 14.0px Menlo; color: #4689cc; -webkit-text-stroke: #4689cc; background-color: #171818}
+    p.p2 {margin: 0.0px 0.0px 0.0px 0.0px; font: 14.0px Menlo; color: #4689cc; -webkit-text-stroke: #4689cc; background-color: #171818; min-height: 16.0px}
+    span.s1 {font-kerning: none}
+  </style>
+</head>
+<body>
+<p class="p1"><span class="s1">&lt;!DOCTYPE html&gt;</span></p>
+<p class="p1"><span class="s1">&lt;html lang="en"&gt;</span></p>
+<p class="p1"><span class="s1">&lt;head&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;meta charset="UTF-8"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;title&gt;Gaurav Jaiswal - Interactive CV&lt;/title&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;script src="https://cdn.tailwindcss.com"&gt;&lt;/script&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;link rel="preconnect" href="https://fonts.googleapis.com"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;link rel="preconnect" href="https://fonts.gstatic.com" crossorigin&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;!-- Chosen Palette: Warm Neutrals (Alabaster, Taupe Gray, Charcoal, Muted Gold) --&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;!-- Application Structure Plan: A single-page vertical layout with a sticky side navigation for desktop and a top bar for mobile. The core is an interactive vertical timeline for the career history. Users click on a timeline event to display detailed information about that role in a dedicated view panel. This structure turns a static CV into an engaging exploration of Gaurav's career path, allowing recruiters to quickly access the most relevant information without being overwhelmed by text. It is more dynamic and user-friendly than a linear document. --&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;!-- Visualization &amp; Content Choices: Report Info: Career History -&gt; Goal: Show Change/Progression -&gt; Viz/Presentation: Interactive Vertical Timeline (HTML/CSS/JS) -&gt; Interaction: Click to reveal details -&gt; Justification: Visually represents career growth and allows user-directed information discovery. Report Info: Skills -&gt; Goal: Organize -&gt; Viz/Presentation: Styled Tags/Badges (HTML/Tailwind) -&gt; Interaction: Hover effects -&gt; Justification: Scannable and visually appealing summary of capabilities. Report Info: Job Details -&gt; Goal: Inform -&gt; Viz/Presentation: Dynamic Text Blocks -&gt; Interaction: Content updates based on timeline selection -&gt; Justification: Reduces initial clutter and focuses user attention. --&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. --&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;style&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>body {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>font-family: 'Inter', sans-serif;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>background-color: #F8F5F2; /* Alabaster */</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>color: #333333; /* Charcoal */</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>.timeline-item::before {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>content: '';</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>position: absolute;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>width: 1rem;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>height: 1rem;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>border-radius: 50%;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>left: -0.5rem;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>top: 0.25rem;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>transform: translateX(-50%);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>background-color: #D1C4A3; /* Muted Gold */</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>border: 2px solid #F8F5F2;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>.timeline-item.active::before {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>background-color: #A4895D; /* Darker Gold */</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>transform: translateX(-50%) scale(1.2);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>.timeline-item {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>cursor: pointer;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>.content-card {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>transition: opacity 0.5s ease-in-out, transform 0.5s ease-in-out;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>.fade-in {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>opacity: 1 !important;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>transform: translateY(0) !important;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>.fade-out {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>opacity: 0;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>transform: translateY(20px);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>::-webkit-scrollbar {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>width: 8px;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>::-webkit-scrollbar-track {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>background: #F8F5F2;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>::-webkit-scrollbar-thumb {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>background: #D1C4A3;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>border-radius: 10px;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>::-webkit-scrollbar-thumb:hover {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>background: #A4895D;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;/style&gt;</span></p>
+<p class="p1"><span class="s1">&lt;/head&gt;</span></p>
+<p class="p1"><span class="s1">&lt;body class="antialiased"&gt;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;div class="container mx-auto p-4 md:p-8"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;main class="grid grid-cols-1 lg:grid-cols-3 gap-8"&gt;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">            </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;header class="lg:col-span-1 lg:sticky lg:top-8 self-start"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;div class="bg-white/50 backdrop-blur-sm p-8 rounded-2xl shadow-sm border border-gray-200/50"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;h1 class="text-4xl font-bold text-gray-800"&gt;Gaurav Jaiswal&lt;/h1&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;h2 class="text-lg font-medium text-stone-600 mt-2"&gt;Luxury Travel &amp; High-Profile Client Management Executive&lt;/h2&gt;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">                    </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;div class="mt-6 border-t border-gray-200/80 pt-6 text-sm text-stone-700 space-y-3"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>&lt;p&gt;&lt;strong&gt;Location:&lt;/strong&gt; India&lt;/p&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>&lt;p&gt;A results-driven professional with over a decade of experience in luxury hospitality, lifestyle, and travel. Expert in cultivating and managing high-value client relationships, designing ultra-personalized experiences for high-net-worth individuals, and leading strategic projects.&lt;/p&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;div id="skills-section" class="mt-6 border-t border-gray-200/80 pt-6"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>&lt;h3 class="text-md font-semibold text-gray-800 mb-3"&gt;Core Competencies&lt;/h3&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                         </span>&lt;div class="flex flex-wrap gap-2"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                            </span>&lt;span class="bg-stone-200/50 text-stone-700 text-xs font-medium px-3 py-1 rounded-full"&gt;Luxury Hospitality&lt;/span&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                            </span>&lt;span class="bg-stone-200/50 text-stone-700 text-xs font-medium px-3 py-1 rounded-full"&gt;Client Relationship Management&lt;/span&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                            </span>&lt;span class="bg-stone-200/50 text-stone-700 text-xs font-medium px-3 py-1 rounded-full"&gt;Personalized Experiences&lt;/span&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                            </span>&lt;span class="bg-stone-200/50 text-stone-700 text-xs font-medium px-3 py-1 rounded-full"&gt;Project Management&lt;/span&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                            </span>&lt;span class="bg-stone-200/50 text-stone-700 text-xs font-medium px-3 py-1 rounded-full"&gt;Strategic Alliances&lt;/span&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                            </span>&lt;span class="bg-stone-200/50 text-stone-700 text-xs font-medium px-3 py-1 rounded-full"&gt;Event Access &amp; Curation&lt;/span&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                     </span>&lt;div id="education-section" class="mt-6 border-t border-gray-200/80 pt-6"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>&lt;h3 class="text-md font-semibold text-gray-800 mb-3"&gt;Education&lt;/h3&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                         </span>&lt;div class="space-y-2 text-sm"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                            </span>&lt;div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                                </span>&lt;p class="font-semibold text-stone-800"&gt;Oberoi School Of Hotel Management&lt;/p&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                                </span>&lt;p class="text-stone-600"&gt;STEP, Hotel Operations | 2011 – 2014&lt;/p&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                            </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                            </span>&lt;div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                                </span>&lt;p class="font-semibold text-stone-800"&gt;Indira Gandhi National Open University&lt;/p&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                                </span>&lt;p class="text-stone-600"&gt;Bachelor's degree, Tourism | 2011 – 2014&lt;/p&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                            </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;/header&gt;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;div class="lg:col-span-2"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;div class="grid grid-cols-1 md:grid-cols-3 gap-8"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;div class="md:col-span-1"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>&lt;h3 class="text-xl font-bold text-gray-800 mb-6"&gt;Career Journey&lt;/h3&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>&lt;p class="text-sm text-stone-600 mb-8"&gt;This interactive timeline showcases the progression of Gaurav's career. Click on any role to view the detailed responsibilities and achievements for that position.&lt;/p&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>&lt;div id="timeline" class="relative border-l-2 border-stone-300/70 pl-6 space-y-8"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;div id="details-panel" class="md:col-span-2 md:sticky md:top-8 self-start"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                         </span>&lt;div id="content-card" class="bg-white/50 backdrop-blur-sm p-8 rounded-2xl shadow-sm border border-gray-200/50 min-h-[300px] content-card fade-out"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                            </span>&lt;h3 id="details-title" class="text-2xl font-bold text-gray-800"&gt;&lt;/h3&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                            </span>&lt;p id="details-company" class="text-md font-medium text-stone-600 mb-1"&gt;&lt;/p&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                            </span>&lt;p id="details-meta" class="text-sm text-stone-500 mb-6"&gt;&lt;/p&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                            </span>&lt;div id="details-desc" class="text-stone-700 space-y-3 prose-sm"&gt;&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;/main&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;script&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>const experienceData = [</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>{</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>id: 0,</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>title: "General Manager - Experiences",</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>company: "Gameskraft",</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>location: "India",</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>dates: "June 2023 – Present",</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>description: [</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>"Directed the development and execution of exclusive experiences, leveraging a deep understanding of customer engagement and luxury hospitality.",</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>"Managed the full project lifecycle, from conception to delivery, ensuring exceptional standards and client satisfaction."</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>]</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>{</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>id: 1,</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>title: "Centurion Relationship Manager - Travel &amp; Lifestyle Services",</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>company: "American Express",</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>location: "Remote",</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>dates: "November 2018 – June 2023",</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>description: [</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>"Managed premium client relationships, delivering unparalleled luxury travel and lifestyle services.",</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>"Coordinated complex, high-value transactions and travel arrangements through close collaboration with elite airline and hotel partners.",</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>"Achieved and maintained high-level customer satisfaction for an elite clientele."</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>]</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>{</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>id: 2,</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>title: "Assistant Manager - Customer Experience Management",</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>company: "Club Concierge",</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>location: "Bengaluru, India",</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>dates: "April 2017 – October 2018",</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>description: [</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>"Cultivated and maintained partner relationships to secure privileged access to world-class events like The Oscars, Paris Fashion Week, and major sporting events.",</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>"Curated bespoke dining experiences at globally renowned restaurants for key clients.",</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>"Built a reputation for consistently providing the finest and most exclusive accesses."</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>]</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>{</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>id: 3,</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>title: "Project Manager and Senior Lifestyle Manager",</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>company: "Club Concierge",</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>location: "Bengaluru, India",</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>dates: "February 2016 – March 2017",</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>description: [</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>"Designed and implemented luxury lifestyle and loyalty programs for corporate clients.",</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>"Managed mobile application development and forged strategic corporate alliances to enhance client offerings."</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>]</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>{</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>id: 4,</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>title: "Lifestyle Manager - Residential Concierge",</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>company: "Club Concierge",</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>location: "Delhi, India",</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>dates: "August 2015 – February 2016",</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>description: [</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>"Catered to the diverse and demanding needs of VIP residential clients, from basic requests to complex, high-end requirements.",</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>"Oversaw vendor relationships to ensure seamless and high-quality service delivery."</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>]</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>{</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>id: 5,</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>title: "Senior Front Office Associate",</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>company: "ITC Hotels",</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>location: "New Delhi, India",</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>dates: "August 2014 – August 2015",</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>description: [</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>"Supervised and trained front office staff, ensuring impeccable guest relations and concierge services.",</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>"Managed daily hotel operations, including guest check-ins, billing, and problem resolution."</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>]</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>{</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>id: 6,</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>title: "STEP Associate",</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>company: "Oberoi Hotels &amp; Resorts",</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>location: "Udaipur, India",</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>dates: "2011 – 2014",</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>description: [</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>"Completed a rigorous three-year, hands-on training program in hotel operations, specializing in guest relations and operational efficiency.",</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>"Developed and maintained a client profile database to anticipate and cater to customer preferences, creating personalized experiences."</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>]</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>];</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>const timelineContainer = document.getElementById('timeline');</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>const contentCard = document.getElementById('content-card');</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>const detailsTitle = document.getElementById('details-title');</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>const detailsCompany = document.getElementById('details-company');</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>const detailsMeta = document.getElementById('details-meta');</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>const detailsDesc = document.getElementById('details-desc');</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">        </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>let activeItemId = 0;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>function updateDetails(id) {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>const item = experienceData.find(d =&gt; d.id === id);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>if (!item) return;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">            </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>contentCard.classList.add('fade-out');</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>setTimeout(() =&gt; {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>detailsTitle.textContent = item.title;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>detailsCompany.textContent = item.company;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>detailsMeta.textContent = `${item.dates} | ${item.location}`;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>detailsDesc.innerHTML = item.description.map(p =&gt; `&lt;p&gt;${p}&lt;/p&gt;`).join('');</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>contentCard.classList.remove('fade-out');</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>}, 300);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>function createTimeline() {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>experienceData.forEach(item =&gt; {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>const div = document.createElement('div');</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>div.className = 'timeline-item relative';</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>div.dataset.id = item.id;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>const title = document.createElement('h4');</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>title.className = 'font-semibold text-stone-700';</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>title.textContent = item.title;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">                </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>const company = document.createElement('p');</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>company.className = 'text-sm text-stone-500';</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>company.textContent = item.company;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>div.appendChild(title);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>div.appendChild(company);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>timelineContainer.appendChild(div);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>});</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>}</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">        </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>function setActiveTimelineItem(id) {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>document.querySelectorAll('.timeline-item').forEach(el =&gt; {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>if (parseInt(el.dataset.id) === id) {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>el.classList.add('active');</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>} else {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>el.classList.remove('active');</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>});</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>timelineContainer.addEventListener('click', (e) =&gt; {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>const item = e.target.closest('.timeline-item');</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>if (item) {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>const id = parseInt(item.dataset.id);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>activeItemId = id;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>updateDetails(id);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>setActiveTimelineItem(id);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>});</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>window.onload = function() {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>createTimeline();</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>updateDetails(activeItemId);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>setActiveTimelineItem(activeItemId);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>setTimeout(() =&gt; contentCard.classList.add('fade-in'), 100);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>};</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;/script&gt;</span></p>
+<p class="p1"><span class="s1">&lt;/body&gt;</span></p>
+<p class="p1"><span class="s1">&lt;/html&gt;</span></p>
+</body>
+</html>
